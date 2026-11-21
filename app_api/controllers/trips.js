@@ -38,11 +38,11 @@ const tripsFindByCode = async(req, res) => {
     // on the console
     // console.log(q);
 
-    if(!q)
-    { // Database returned no data
+        if(q.length === 0)
+    { // Database returned no matching trip
         return res
             .status(404)
-            .json(err);
+            .json({ message: 'Trip not found' });
     } else { // Return resulting trip list
         return res
             .status(200)
