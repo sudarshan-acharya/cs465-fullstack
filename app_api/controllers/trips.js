@@ -1,3 +1,4 @@
+
 const mongoose = require('mongoose');
 const Trip = require('../models/travlr'); // Register model
 const Model = mongoose.model('trips');
@@ -100,9 +101,28 @@ const tripsUpdateTrip = async(req, res) => {
     }
 };
 
+// DELETE: /trips/:tripCode - Deletes an existing Trip
+const tripsDeleteTrip = async(req, res) => {
+    const q = await Model
+        .findOneAndDelete({ 'code': req.params.tripCode })
+        .exec();
+
+    if(!q)
+    {
+        return res
+            .status(404)
+            .json({ message: 'Trip not found' });
+    } else {
+        return res
+            .status(200)
+            .json({ message: 'Trip deleted successfully', trip: q });
+    }
+};
+
 module.exports = {
     tripsList,
     tripsFindByCode,
     tripsAddTrip,
-    tripsUpdateTrip
+    tripsUpdateTrip,
+    tripsDeleteTrip
 };
