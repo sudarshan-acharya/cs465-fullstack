@@ -1,4 +1,3 @@
-
 import { Injectable, Provider } from '@angular/core';
 import { HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
 import { HttpInterceptor, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -17,8 +16,8 @@ export class JwtInterceptor implements HttpInterceptor {
     var isAuthAPI: boolean;
 
     // console.log('Interceptor::URL' + request.url);
-    if(request.url.startsWith('login') ||
-        request.url.startsWith('register')) {
+    if(request.url.endsWith('/api/login') ||
+        request.url.endsWith('/api/register')) {
       isAuthAPI = true;
     }
     else {

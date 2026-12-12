@@ -1,4 +1,3 @@
-
 const mongoose = require('mongoose');
 const User = require('../models/user');
 const passport = require('passport');
@@ -11,27 +10,33 @@ const register = async(req, res) => {
             .json({"message": "All fields required"});
     }
 
-    const user = new User(
-        {
-            name: req.body.name,       // Set User name
-            email: req.body.email,     // Set e-mail address
-            password: ''               // Start with empty password
-        });
-    user.setPassword(req.body.password); // Set user password
-    const q = await user.save();
+    try {
+        const user = new User(
+            {
+                name: req.body.name,       // Set User name
+                email: req.body.email,     // Set e-mail address
+                password: ''               // Start with empty password
+            });
+        user.setPassword(req.body.password); // Set user password
+        await user.save();
 
-    if(!q)
-    {
-        // Database returned no data
-        return res
-            .status(400)
-            .json(err);
-    } else {
         // Return new user token
         const token = user.generateJWT();
         return res
-            .status(200)
-            .json(token);
+            .status(201)
+            .json({token});
+    } catch (err) {
+        // Handle database errors
+        if (err.code === 11000) {
+            return res
+                .status(409)
+                .json({"message": "Email address already registered"});
+        }
+
+        console.error('Registration error:', err);
+        return res
+            .status(500)
+            .json({"message": "Unable to register user"});
     }
 };
 
@@ -47,17 +52,18 @@ const login = (req, res) => {
     passport.authenticate('local', (err, user, info) => {
         if (err) {
             // Error in Authentication Process
+            console.error('Login error:', err);
             return res
-                .status(404)
-                .json(err);
+                .status(500)
+                .json({"message": "Authentication error"});
         }
         if (user) { // Auth succeeded - generate JWT and return to caller
             const token = user.generateJWT();
-            res
+            return res
                 .status(200)
                 .json({token});
         } else { // Auth failed return error
-            res
+            return res
                 .status(401)
                 .json(info);
         }

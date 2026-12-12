@@ -35,10 +35,8 @@ export class LoginComponent implements OnInit {
   public onLoginSubmit(): void {
     this.formError = '';
 
-    if (!this.credentials.email || !this.credentials.password ||
-      !this.credentials.name) {
-      this.formError = 'All fields are required, please try again';
-      this.router.navigateByUrl('#'); // Return to login page
+    if (!this.credentials.email || !this.credentials.password) {
+      this.formError = 'Email and password are required, please try again';
     } else {
       this.doLogin();
     }
@@ -54,18 +52,14 @@ export class LoginComponent implements OnInit {
     // console.log(this.credentials);
 
     this.authenticationService.login(newUser,
-      this.credentials.password);
-
-    if (this.authenticationService.isLoggedIn()) {
-      // console.log('Router::Direct');
-      this.router.navigate(['']);
-    } else {
-      var timer = setTimeout(() => {
-        if (this.authenticationService.isLoggedIn()) {
-          // console.log('Router::Pause');
+      this.credentials.password).subscribe({
+        next: () => {
           this.router.navigate(['']);
+        },
+        error: (err) => {
+          this.formError = err.error?.message ||
+            'Login failed. Please check your email and password.';
         }
-      }, 3000);
-    }
+      });
   }
 }

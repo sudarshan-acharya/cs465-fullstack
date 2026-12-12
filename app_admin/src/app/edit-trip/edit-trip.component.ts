@@ -57,7 +57,10 @@ export class EditTripComponent implements OnInit {
         next: (value: any) => {
           this.trip = value;
           // Populate our record into the form
-          this.editForm.patchValue(value[0]);
+          this.editForm.patchValue({
+            ...value[0],
+            start: value[0].start ? value[0].start.substring(0, 10) : ''
+          });
           if(!value)
           {
             this.message = 'No Trip Retrieved!';

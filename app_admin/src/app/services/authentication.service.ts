@@ -1,9 +1,9 @@
-
 import { Inject, Injectable } from '@angular/core';
 import { BROWSER_STORAGE } from '../storage';
 import { User } from '../models/user';
 import { AuthResponse } from '../models/auth-response';
 import { TripDataService } from './trip-data.service';
+import { Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -72,20 +72,15 @@ export class AuthenticationService {
   // result and only process when the Observable condition is satisfied
   // Uncomment the two console.log messages for additional debugging
   // information.
-  public login(user: User, passwd: string): void {
-    this.tripDataService.login(user, passwd)
-      .subscribe({
-        next: (value: any) => {
-          if (value) {
-            console.log(value);
-            this.authResp = value;
-            this.saveToken(this.authResp.token);
-          }
-        },
-        error: (error: any) => {
-          console.log('Error: ' + error);
+  public login(user: User, passwd: string): Observable<AuthResponse> {
+    return this.tripDataService.login(user, passwd).pipe(
+      tap((value: AuthResponse) => {
+        if (value) {
+          this.authResp = value;
+          this.saveToken(this.authResp.token);
         }
-      });
+      })
+    );
   }
 
   // Register method that leverages the register method in
@@ -96,19 +91,14 @@ export class AuthenticationService {
   // information. Please Note: this method is nearly identical to the
   // login method because the behavior of the API logs a new user in
   // immediately upon registration
-  public register(user: User, passwd: string): void {
-    this.tripDataService.register(user, passwd)
-      .subscribe({
-        next: (value: any) => {
-          if (value) {
-            console.log(value);
-            this.authResp = value;
-            this.saveToken(this.authResp.token);
-          }
-        },
-        error: (error: any) => {
-          console.log('Error: ' + error);
+  public register(user: User, passwd: string): Observable<AuthResponse> {
+    return this.tripDataService.register(user, passwd).pipe(
+      tap((value: AuthResponse) => {
+        if (value) {
+          this.authResp = value;
+          this.saveToken(this.authResp.token);
         }
-      });
+      })
+    );
   }
 }
