@@ -1,27 +1,91 @@
-# CS-465 Full Stack Development with MEAN
+# Travlr Getaways - Full-Stack Travel Application
 
-## Architecture
+## Project Overview
 
-The Travlr Getaways application uses two types of frontend development. The customer-facing website uses Express with HTML, CSS, JavaScript, and Handlebars templates to display travel information. Handlebars allows the website to display trip information dynamically instead of using only static HTML pages. The administrator side uses Angular to build a single-page application (SPA). Unlike the customer-facing website, the Angular application allows administrators to log in, view trips, add new trips, edit existing trips, and delete trips without reloading the entire application. Both frontend applications communicate with the same backend, but they serve different purposes.
+Travlr Getaways is a full-stack travel application developed as part of the CS-465 Full Stack Development I course at Southern New Hampshire University.
 
-The backend uses MongoDB because it stores information in flexible document formats, which works well with JSON data used throughout the application. MongoDB also works with Mongoose, which makes it easier to create models and schemas and communicate with the database. This allows the application to store and retrieve trip and user information.
+The application includes a customer-facing travel website and an administrator dashboard. Customers can browse travel information, while administrators can log in and manage trip information through the administrative interface.
 
-## Functionality
+The project demonstrates the integration of frontend development, backend services, RESTful APIs, database operations, and user authentication.
 
-JSON and JavaScript are different because JavaScript is a programming language, while JSON is a format used to store and exchange data. In the Travlr Getaways application, JSON connects the frontend and backend by allowing the Angular application to send requests to the Express API and receive information from the server. For example, when the administrator opens the trip listing, the frontend sends a GET request and receives trip information in JSON format. The information is then displayed on the screen.
+## Technologies Used
 
-During development, I refactored the application by moving the static HTML pages into Handlebars templates so trip information could be displayed dynamically. I also separated the API routes and controllers from the customer-facing application to make the backend easier to organize and maintain. On the Angular side, components and services were used to separate the user interface from the code that communicates with the API. Reusable UI components make development easier because the same component or service can be used in different parts of the application. This also helps avoid repeating code and makes future updates easier.
+- **Frontend:** Angular, HTML, CSS, JavaScript, Handlebars
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB, Mongoose
+- **Authentication:** JSON Web Tokens (JWT)
+- **API Testing:** Postman
+- **Version Control:** Git and GitHub
 
-## Testing
+## Application Architecture
 
-Testing the API is important because the frontend and backend need to communicate correctly. Different HTTP methods are used depending on the operation. For example, GET is used to retrieve trips, POST is used to register users, log in, and add trips, PUT is used to update existing trips, and DELETE is used to remove trips. These requests are handled by different API endpoints in the Express application.
+The application uses two frontend interfaces connected to a shared backend.
 
-I used Postman to test the API endpoints and check that the server returned the expected responses. After adding authentication, testing became a little more difficult because protected requests required a valid JSON Web Token (JWT). I first had to log in and receive a token before testing the add, update, and delete operations. I also tested the Angular application by logging in, viewing trips, adding a new trip, and updating its information. This helped confirm that the frontend was communicating with the API and that the changes were saved in MongoDB.
+### Customer-Facing Website
 
-## Reflection
+- Built using Express, HTML, CSS, JavaScript, and Handlebars.
+- Uses dynamic templates to display travel and trip information.
+- Retrieves trip information through the backend.
 
-This course helped me understand how the frontend, backend, API, and database work together to build a full stack web application. Before this course, I had some experience with programming, but I had not built a complete application using all these technologies together. Working on Travlr Getaways gave me a better understanding of how to build both the customer-facing website and the administrator application.
+### Administrator Dashboard
 
-I learned how to work with Node.js, Express, Angular, MongoDB, Mongoose, RESTful APIs, and JWT authentication. I also gained experience testing API requests using Postman, working with GitHub branches, and troubleshooting problems during development. Some parts were challenging, especially connecting the different parts of the application and getting authentication to work correctly. However, working through these problems helped me understand the development process better.
+- Developed using Angular as a single-page application (SPA).
+- Provides an administrator login interface.
+- Allows administrators to view, add, update, and delete trip information.
+- Uses Angular components and services to communicate with the backend API.
 
-My goal is to work in the software development field, especially in a junior backend developer or other entry-level development role. The skills I learned in this course will help me because I now have experience working with both frontend and backend technologies. Completing this project also gives me a full stack application that I can include in my GitHub portfolio to show employers what I have learned and what I can build.
+### Backend and Database
+
+- Built with Node.js and Express.js.
+- Uses RESTful API endpoints to handle application requests.
+- Uses MongoDB to store trip and user information.
+- Uses Mongoose for database models, schemas, and data operations.
+- Exchanges application data between the frontend and backend using JSON.
+
+## Key Features
+
+- Dynamic display of travel and trip information.
+- Administrator registration and login.
+- Trip listing and management.
+- Create, retrieve, update, and delete operations (CRUD).
+- JWT-based authentication for protected administrative operations.
+- Communication between Angular, Express APIs, and MongoDB.
+
+## Authentication and Security
+
+Implemented user registration and login functionality with JSON Web Token (JWT) authentication.
+
+After successful login, the application provides an authentication token that is used when accessing protected API operations. This helps restrict administrative functions to authenticated users.
+
+## Development and Testing
+
+During development, I worked on integrating the customer-facing website, Angular administrator dashboard, Express backend, and MongoDB database.
+
+My work included:
+
+- Refactoring static HTML pages into reusable Handlebars templates.
+- Organizing backend API routes and controllers.
+- Using Angular components and services to separate interface logic from API communication.
+- Implementing and testing RESTful API operations.
+- Testing API requests and responses using Postman.
+- Testing administrator login and trip management through the Angular application.
+- Verifying that changes were saved in MongoDB.
+- Troubleshooting authentication and application integration issues.
+
+## What I Learned
+
+This project helped me understand how different parts of a full-stack application work together. I gained practical experience with frontend and backend development, RESTful APIs, database integration, authentication, and application testing.
+
+Working on Travlr Getaways also improved my understanding of application architecture and the importance of separating responsibilities between frontend components, backend controllers, API routes, and database models.
+
+## Project Status
+
+Completed as an academic project for CS-465: Full Stack Development I at Southern New Hampshire University.
+
+## Author
+
+**Sudarshan Acharya**
+
+Bachelor of Science in Computer Science
+
+GitHub: [sudarshan-acharya](https://github.com/sudarshan-acharya)
